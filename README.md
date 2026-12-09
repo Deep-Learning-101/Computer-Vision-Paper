@@ -769,6 +769,14 @@ service_type: AI Consulting
 ### 1. 影片生成大模型 (Video Generation)
 突破硬體極限與時長限制，帶來電影級的視覺理解。
 
+<a id="upd-vidu-s3"></a>
+* **[Vidu S3 (生數科技：即時 1080p 影片模型家族、Avatar 口說互動角色加 Editing 即時影片編輯、權重已釋出)](https://huggingface.co/GensPI/Vidu-S3)** `[2026-12-07]` `[開源權重]` `[即時影片]` `[1080p]` `[Avatar]` `[影片編輯]` `[MoE]` `[自訂授權]`
+  * **核心優勢**：**生數科技與清華大學的 Vidu S3：即時 1080p 影片模型家族，Avatar 讓角色邊說話邊動作、可中途下指令改動作，Editing 對直播或錄影即時改裝扮、道具與場景，兩款皆支援離線生成。** Avatar Pro 為 133B 總參數、24B 激活的 MoE，Editing Pro 為 125B 總參數、16B 激活的 MoE，另有 19B 與 12.8B 的 Mini 密集版；四款共用任務專屬 refiner (Avatar 13B、Editing 6B，皆 INT8) 與 LightVAE 解碼器；權重以 W4A8／INT8 量化版釋出，論文與推論程式碼同步公開。
+  * **解決痛點 / 推薦場景**：**解決了「即時互動影片要不是閉源 API、就是離線批次生成」的痛點。** 舊方法：閉源 API 延遲與資料外送兩頭燒；離線批次生成改一個地方整段重算，互動場景用不上。甜點區：虛擬主播與口播直播、即時換裝與場景編輯、想在本地跑即時互動影片的團隊；離線 CLI 也能用同一套權重做批次生成。
+  * **量化基準**：本次釋出未附公開量化評測對照表 (官方未公布基準分數，引用時不可自行補上)。規模數字：Avatar Pro 133B 總／24B 激活、Editing Pro 125B 總／16B 激活、Avatar Mini 19B、Editing Mini 12.8B；Studio 即時串流 1080p (官方稱多張消費級 GPU 可跑)。
+  * **資源**：[🤗 HF 模型卡 (GensPI/Vidu-S3)](https://huggingface.co/GensPI/Vidu-S3) | [📄 arXiv 論文 (2612.05429)](https://arxiv.org/abs/2612.05429) | [🐙 GitHub 推論程式碼 (shengshu-ai/Vidu-S3)](https://github.com/shengshu-ai/Vidu-S3)
+  * **查證狀態**：權重於台北 12 月 7 日 21:28 前後上架 (HF 倉庫最後修改戳記 2026-12-07T13:28:11Z)；12 月 8 日班次因連結回 401／404 未能驗證而未收，本日補登。授權務必先讀：論文寫 CC BY 4.0，但實際釋出授權為 Vidu S3 Community Model License Agreement，排除地區含美國、歐盟、英國、韓國，台灣不在排除名單內；年營收逾 100 萬美元的相關產品商用須另行取得書面授權；產出不得用於訓練其他模型。釋出範圍：僅 Avatar 與 Editing 兩款，S3-Game 未釋出；下載權重須登入 HF 帳號並接受 T5Gemma 使用條款。授權文件日期為 2026 年 12 月 6 日。
+
 * **[LongCat-Video-Avatar-1.6 (美團 LongCat：音訊驅動數位人影片、單支超過 10 分鐘、MIT 開源權重)](https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6)** `[2026-11-15]` 🔥 `[開源權重]` `[音訊驅動]` `[數位人]` `[長影片]` `[MIT]`
   * **核心優勢**：**一張照片加一段聲音，就能生出嘴型對得上、超過 10 分鐘不走樣的說話影片，而且權重 MIT 開源、商用免費。** 相較 1.5 版：嘴部動作更自然穩定 (減少誇張嘴型、過紅唇色與嘴部時序不穩)、臉部與身體動作更協調、長影片視覺一致性更好；自迴歸續寫的誤差累積獲得抑制，單支影片可穩定超過 10 分鐘；端到端推論管線與執行皆加速。架構與 1.5 相同底座，配兩個任務專用 LoRA：DMD (loraA) 與 OPSD (loraB)，可混用 (--mix_steps／--mix_alpha，預設前 4 步用 DMD、後 4 步用 OPSD)；另附可選的權重 INT8 DiT (--use_int8) 與 FP8 選項；FlashAttention-2 預設開啟，Hopper 卡可改用 FlashAttention-3 或 xformers；支援單人與多人音訊驅動，語音轉影片、語音加圖片轉影片、影片續寫三種模式。
   * **量化基準 (皆官方公布的人類偏好評比，尚未獨立複現)**：六系統全配對人類偏好 Arena，共 33,051 張有效票、15 組配對；Bradley–Terry Elo 1,068.1，排名第二，僅次於 OmniHuman-2.0，勝過 LongCat-Video-Avatar 1.5、HeyGen、OmniHuman-1.5 與 Kling Avatar 2.0。
