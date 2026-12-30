@@ -24,6 +24,7 @@ service_type: AI Consulting
 
 > ### 📅 [更新快訊](https://deep-learning-101.github.io/UPDATE)
 
+>- **[Look Ahead Together, Act Locally (台大與 NVIDIA 共享預測 Brain 多機器人協作，ICLR 2027)](https://arxiv.org/abs/2612.45387v1)** `[2026-12-29]` `[多機器人]` `[具身智慧]` `[共享預測]` `[ICLR 2027]`
 >- **[MAGI-2 開放權重 (Sand AI 482B 音視訊生成模型，畫面與聲音同一趟生成，非商用授權)](https://huggingface.co/sand-ai/MAGI-2)** `[2026-12-28]` `[開放權重]` `[影片生成]` `[音視訊]` `[MoE]`
 >- **[Molmo 3 (Ai2：開源 3D 視覺語言模型、4B／8B、Depth-Eval 83.0 勝 Gemini 4 Argon、指向加分割同一顆模型)](https://huggingface.co/blog/allenai/molmo3)** `[2026-12-03]` `[開源權重]` `[Apache 2.0]` `[3D 視覺]` `[VLM]` `[分割]`
 >- **[VisionPsy2 (Tether AI Research：850M／490M 端側視覺語言模型、26 項基準平均 69.30、手機 4 秒內回覆)](https://huggingface.co/blog/qvac/visionpsy2-blog)** `[2026-12-03]` `[開源權重]` `[Apache 2.0]` `[端側]` `[VLM]` `[輕量]`
@@ -64,6 +65,7 @@ service_type: AI Consulting
 - [Segmentation (圖像分割)](#segmentation)
 - [OCR (光學文字識別)](#ocr)
 - [Diffusion Model (擴散模型)](#diffusion-model)
+- [Embodied AI (具身智慧)](#embodied-ai)
 - [Digital Human (虛擬數字人)](#digital-human)
 - [Image Recognition (基礎圖像識別)](#image-recognition)
 - [Document AI (文檔理解)](#document-ai)
@@ -920,6 +922,19 @@ service_type: AI Consulting
 * **[ComfyUI Impact Pack](https://github.com/ltdrdata/ComfyUI-Impact-Pack)**：ComfyUI 必裝節點包，提供最強臉部與細節修復。
 
 * **[AnomalyAny (CVPR 2025)](https://hansunhayden.github.io/AnomalyAny.github.io/)** `[2025-05-27]`：利用 Stable Diffusion 協助進行視覺異常檢測，完全無需訓練。
+
+---
+
+## Embodied AI
+**🤖 Embodied AI (具身智慧與多機器人協作)**
+
+<a id="upd-look-ahead-together"></a>
+* **[Look Ahead Together, Act Locally (台大與 NVIDIA 共享預測 Brain 多機器人協作，ICLR 2027)](https://arxiv.org/abs/2612.45387v1)** `[2026-12-29]` `[多機器人]` `[具身智慧]` `[共享預測]` `[ICLR 2027]`
+  * **核心優勢**：**台大與 NVIDIA 團隊於台北時間 12 月 29 日 02:59 在 arXiv 公開論文，把多機器人協作拆成兩層：一個共享預測 Brain 看所有機器人的畫面與任務指令，預測團隊工作區未來 8 步的三維特徵；每台機器人各自的 Action Expert 拿預測指引加本地觀測產生動作。**Brain 以 Qwen2.5-0.5B 為骨幹加凍結的 DINOv2、SigLIP 編碼器，訓練後凍結；換更好的單機控制器不需重訓 Brain，論文以 NVIDIA GR00T N1.7 驗證可抽換。
+  * **解決痛點 / 推薦場景**：**解決了「去中心化各做各的沒協調、中心化全綁一起換一台全重訓」的痛點。**舊方法：每台機器人獨立規劃，成功率低；或單一策略同時管全隊，控制器與協調層耦合。甜點區：多臂協作、倉儲與產線多機分工的研究與導入評估；目前證據全在模擬，實體產線導入前須先做真機驗證。
+  * **量化基準（作者公布，尚未獨立複現）**：RoboFactory 六項多機器人任務平均成功率 86.8%，最強對照組 CLS-DP 為 37.7%；RoboTwin 2.0 雙臂任務 73.5%。四台機器人任務在單張 H200 上每次重規劃總計算延遲約 599 毫秒，其中 Brain 占約 72 毫秒。
+  * **資源**：[論文 arXiv:2612.45387](https://arxiv.org/abs/2612.45387v1)、[程式碼倉庫](https://github.com/y-y-sheng/Look-Ahead-Together-Act-Locally)
+  * **查證狀態**：全部結果來自 RoboFactory 與 RoboTwin 2.0 模擬，未在實體機器人上驗證，86.8% 不可讀成產線成功率。授權分層：Action Expert 與配接器為 MIT，但 Brain 訓練蒸餾所用的 VGGT-1B 權重為 CC-BY-NC-4.0，商用前須逐項審授權。論文標註 ICLR 2027。
 
 ---
 
