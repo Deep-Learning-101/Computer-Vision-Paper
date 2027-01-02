@@ -24,6 +24,7 @@ service_type: AI Consulting
 
 > ### 📅 [更新快訊](https://deep-learning-101.github.io/UPDATE)
 
+>- **[Xiaomi-Robotics-2 (小米通用機器人基座模型，200+ 未見場景任務免微調，工廠連折 20 小時料箱，權重未釋出)](https://deep-learning-101.github.io/Computer-Vision#upd-xiaomi-robotics-2)** `[2026-12-30]` `[具身智慧]` `[機器人基座模型]` `[VLA]` `[工廠自動化]`
 >- **[Look Ahead Together, Act Locally (台大與 NVIDIA 共享預測 Brain 多機器人協作，ICLR 2027)](https://arxiv.org/abs/2612.45387v1)** `[2026-12-29]` `[多機器人]` `[具身智慧]` `[共享預測]` `[ICLR 2027]`
 >- **[MAGI-2 開放權重 (Sand AI 482B 音視訊生成模型，畫面與聲音同一趟生成，非商用授權)](https://huggingface.co/sand-ai/MAGI-2)** `[2026-12-28]` `[開放權重]` `[影片生成]` `[音視訊]` `[MoE]`
 >- **[Molmo 3 (Ai2：開源 3D 視覺語言模型、4B／8B、Depth-Eval 83.0 勝 Gemini 4 Argon、指向加分割同一顆模型)](https://huggingface.co/blog/allenai/molmo3)** `[2026-12-03]` `[開源權重]` `[Apache 2.0]` `[3D 視覺]` `[VLM]` `[分割]`
@@ -927,6 +928,14 @@ service_type: AI Consulting
 
 ## Embodied AI
 **🤖 Embodied AI (具身智慧與多機器人協作)**
+
+<a id="upd-xiaomi-robotics-2"></a>
+* **[Xiaomi-Robotics-2 (小米通用機器人基座模型，200+ 未見場景任務免微調，工廠連折 20 小時料箱)](https://robotics.xiaomi.com/zh/xiaomi-robotics-2.html)** `[2026-12-30]` `[具身智慧]` `[機器人基座模型]` `[VLA]` `[工廠自動化]`
+  * **核心優勢**：**小米於 12 月 30 日發布通用機器人基座模型 Xiaomi-Robotics-2：視覺語言模型骨幹加 Diffusion Transformer 動作頭，以 flow matching 產生連續動作，參數僅公布逾 100 億。**官方稱一組權重、免微調即可在訓練未見過的環境憑自然語言完成 200 多項開放任務，涵蓋柔性物體、鉸鏈開合、工具使用與精細操作；在小米汽車工廠兩台機器人連續 20 小時折疊 3,294 個料箱，家庭場景完成 25 分鐘衣物送洗收納。
+  * **解決痛點 / 推薦場景**：**解決了「機器人換場景就要重新蒐集示範、微調一遍」的痛點。**舊方法：每項任務各自訓練策略，資料蒐集成本隨任務數線性成長。甜點區：製造與倉儲的多任務自動化評估；官方稱每任務少於 2 小時微調資料（約全量五分之一）時，成功率仍逾上一代與 π0.5 兩倍，資料效率是其主張核心。
+  * **量化基準（官方公布，尚未獨立複現）**：48 項任務量化評測（96 次試驗）平均進度 78.1%、成功率 54.2%；RoboCasa365 非 Agent 組平均成功率 69.2%。成功率與進度是兩個口徑，不可只看進度數字。
+  * **資源**：[官方專案頁](https://robotics.xiaomi.com/zh/xiaomi-robotics-2.html)、[程式碼倉庫](https://github.com/XiaomiRobotics/Xiaomi-Robotics-2)、[發布整理](https://poixeai.github.io/blog/posts/en/xiaomi-robotics-2/)
+  * **查證狀態**：全部數據為官方自測、尚未獨立複現。權重與 API 尚未釋出，GitHub 倉庫目前只有 README 與 Apache-2.0 授權檔，論文與模型頁標示即將推出，官方稱近期開源；權重釋出前無法下載驗證，現階段適合作為具身基座模型進展觀察，不宜直接寫進產線導入承諾。
 
 <a id="upd-look-ahead-together"></a>
 * **[Look Ahead Together, Act Locally (台大與 NVIDIA 共享預測 Brain 多機器人協作，ICLR 2027)](https://arxiv.org/abs/2612.45387v1)** `[2026-12-29]` `[多機器人]` `[具身智慧]` `[共享預測]` `[ICLR 2027]`
